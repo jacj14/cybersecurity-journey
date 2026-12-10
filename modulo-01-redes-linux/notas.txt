@@ -1,7 +1,21 @@
 Comandos utilizados en el nivel 0: (ls, cat)
-Comandos utilizados en el nivel 1: (cat ./) Se utiliza el ./ antes de un nombre de archivo extraño como - "solo el guion o que inicie con guion" de esta manera linux entiende que se trata de una ruta y no de una opcion 
-Comandos utilizados en el nivel 2: el nombre del archivo que se necesitaba abrir es --spaces in this filename-- , en este caso se hizo uso de los comandos (ls) para listar los archivos y para abrir el requerido se hizo con (cat "./--spaces in this filename--") se puso todo el nombre dentro de comillas para que lo tomara como un solo string y como empezaba con guion se utilizo el comando del nivel 1.
-Comandos utilizados en el nivel 3: Como el archivo donde se encontraba la contraseña estaba oculto, primero se reviso el manual del comando ls (man ls) y despues se utilizo el comando (ls -a) para listar los archivos incluyendo los ocultos o que inician por "." luego se utilizo (cat) para leer el documento.
-Comandos utilizados en el nivel 4: (ls - a) para ver los arcivos ocultos, todos los archivos de la carpeta tenian casi el mismo nombre "-file01", solo cambiaba al final un numero, asi que revise el tipo de archivo que era cada uno, para eso estando dentro de la carpeta utilice el comando (file ./-file0*), y abri el que decia tipo de archivo ASCII Text
-Comandos utilizados en el nivel 5: (find . -size 1033c) una ded las caracteristicas del archivo que se necessitaba era que tenia exactamente 1033 bytes, por eso para revisar dentro de varios repositorios se utilizo el comando find y con la opcion -size para el tamaño, al fina la letra c significa que el tamaño es en bytes. 
-Comandos utilizados en el nivel 6: (find / -type f -user bandit7 -group bandit6 -size 33c 2>/dev/null) En este caso el archivo a encontrar tenia tres condiciones: pertenecia a un usuario, a un grupo y su tamaño era exacto de 33 bytes. como se debia buscar en la carpera raiz, esto devolvia muchos errores por archivos con acceso denegado, asi que se utilizo (2>/dev/null) para redirigir la salida de errores estándar (2>) hacia el "agujero negro" de Linux (/dev/null), descartando todos los mensajes de Permission denied para que en pantalla solo se vea el resultado válido.
+
+Comandos utilizados en el nivel 1: (cat ./) Se utiliza el ./ antes de un nombre de archivo extraño como - "solo el guion o que inicie con guion" de esta manera Linux entiende que se trata de una ruta y no de una opción 
+
+Comandos utilizados en el nivel 2:  (cat "./--spaces in this filename—“), el nombre del archivo que se necesita abrir es --spaces in this filename-- , se pone todo el nombre dentro de comillas para que lo tome como un solo string y como empieza con guion se utiliza el comando del nivel 1.
+
+Comandos utilizados en el nivel 3: Como el archivo donde se encontraba la contraseña estaba oculto, primero se reviso el manual del comando ls (man ls) y después se utilizo el comando (ls -a) para listar los archivos incluyendo los ocultos o que inician por "." luego se utilizo (cat) para leer el documento.
+
+Comandos utilizados en el nivel 4: (ls - a) para ver los archivos ocultos, todos los archivos de la carpeta tienen casi el mismo nombre "-file01", solo cambiaba al final un numero, así que se revisa el tipo de archivo que es cada uno, para eso estando dentro de la carpeta se utiliza el comando (file ./-file0*), y luego se abre el que decía tipo de archivo ASCII Text.
+
+Comandos utilizados en el nivel 5: (find . -size 1033c) una de las características del archivo que se necesita es que tiene exactamente 1033 bytes, por eso para revisar dentro de varios repositorios se utiliza el comando find y con la opcion -size para el tamaño, al fina la letra c significa que el tamaño es en bytes. 
+
+Comandos utilizados en el nivel 6: (find / -type f -user bandit7 -group bandit6 -size 33c 2>/dev/null) En este caso el archivo a encontrar tiene tres condiciones: pertenece a un usuario, a un grupo y su tamaño es exacto de 33 bytes. como se debe buscar en la carpeta raíz, esto devuelve muchos errores por archivos con acceso denegado, así que se utiliza (2>/dev/null) para redirigir la salida de errores estándar (2>) hacia el "agujero negro" de Linux (/dev/null), descartando todos los mensajes de Permission denied para que en pantalla solo se vea el resultado.
+
+Comandos utilizados en el nivel 7: (grep "palabra patrón a buscar" nombre del archivo donde se quiere buscar), se da una palabra que se encuentra justo antes de la contraseña, con el comando grep se puede hacer la búsqueda, indicando el patrón y el archivo donde debe buscar.
+
+Comandos utilizados en el nivel 8: (sort data.txt | uniq -u) con sort se organiza el archivo en orden ascendente, con uniq -u se filtra y se muestra las lineas que no tienen repetición en todo el archivo. 
+
+Comandos utilizados en el nivel 9: (strings data.txt | grep "^=") con el comando strings y el nombre del archivo que contiene los datos binarios mezclados con texto, muestra solo los caracteres imprimibles de al menos cuatro caracteres de longitud y con el comando (grep "^==") se muestran aquellas que solamente inician por "==".
+
+Comandos utilizados en el nivel 10: (echo "texto codificado en base 64" | base64 -d) al utilizar el comando "cat"se obtiene un texto codificado en base 64, se utiliza el comando "echo" para mostrar el texto codificado y enviarlo mediante "|" al comando "base64 -d" con lo cual se puede decodificar.
