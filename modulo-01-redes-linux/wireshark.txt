@@ -1,0 +1,20 @@
+Práctica de Wireshark
+
+1. Inicialmente se abre la herramienta Wireshark.
+
+2. Se elige la interfaz eth0 (eth0 es la primera tarjeta o interfaz de red cableada del equipo en sistemas operativos basados en lLinux).
+
+3. Se ejecuta un el comando (ping -c 4 8.8.8.8), y en Wireshark se filtra por el protocolo “icmp”, allí se observan los paquetes Echo request/reply. Al hacer el filtro se pueden observar los paquetes Echo request, esto teniendo en cuenta que UTM bloquea la salida por el puerto 80, por esta razón no se obtienen los paquetes de respuesta. Sin embargo al hacer el ping en la terminal de la Macbook, por fuera de la máquina virtual, se obtienen también los paquetes de respuesta.
+
+4. Posterior a esto se ingresa el siguiente comando (curl -v https://example.com) y se realiza el filtro en esta ocasión por “tcp.port == 443” y se puede observar la el ciclo de vida completo de la conexión en https, inicialmente se ve el three way handshake (SYN-SYN ACK-SYN).
+
+Después se observa en acción el protocolo TLS (TLSv1.3), en este caso se inicia el handshake de cifrado (Client Hello, Server Hello, Change Cipher Spec) — esto es lo que negocia las llaves de cifrado antes de mandar cualquier dato real.
+
+Una vez iniciado el cifrado se empieza el inicio entonces se observa el Aplication data, donde viaja la peticiona realizada, en este caso GET.
+
+Luego se realizó el filtro por dns, con este filtro se pueden observar los pares de consulta (Standard query) y de respuesta (Standard query response) del dominio probado. Se puede ver lo siguiente: 
+
+	•	AAAA es el tipo de registro DNS para direcciones IPv6; A es el tipo de registro para direcciones IPv4. Tu Kali pregunta por ambos tipos porque soporta las dos versiones.
+	•	Se ve una respuesta "No such name" para la consulta AAAA testphp.vulnweb.com — eso significa que ese dominio específico no tiene una dirección IPv6 publicada, solo IPv4.
+Para observar la IP resuelta del dominio, en el panel de abajo a la izquierda, se despliega el menú de Domain Name System y allí en el menú Address se puede observar la IP real.
+
