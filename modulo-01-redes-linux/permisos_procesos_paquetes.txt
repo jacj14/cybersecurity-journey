@@ -1,0 +1,53 @@
+Practica de Permisos - Procesos - Paquetes
+
+Permisos
+
+1. Dentro del directorio del modulo 1 e crean 3 archivos con los siguientes nombres:
+
+	•	test1.txt
+	•	test2.txt
+	•	test3.txt
+
+2. Una vez creados se cambian los permisos, utilizando la siguiente notación octal para cada uno:
+
+	•	test1.txt  ==>  764
+	•	test2.txt  ==>  640
+	•	test3.txt  ==>  772
+
+3. Para verificar los cambios realizados, se utiliza el comando (ls -l archivo), de esta manera para cada uno de los archivos, se obtuvo la siguiente información:
+
+	•	test1.txt  ==>  -rwxrw-r-- 1 kali kali 0 dic 14 20:45 test1.txt (archivo normal. Permisos propietario: leer, escribir, ejecutar. Permisos grupo: leer, escribir. Permisos otros: leer. Fecha y hora de la consulta)
+
+	•	test2.txt  ==>  -rw-r----- 1 kali kali 0 dic 14 20:45 test2.txt (archivo normal. Permisos propietario: leer, escribir. Permisos grupo: leer. Permisos otros: ninguno. Fecha y hora de la consulta)
+
+	•	test3.txt  ==>  -rwxrwx-w- 1 kali kali 0 dic 14 20:45 test3.txt (archivo normal. Permisos propietario: leer, escribir, ejecutar. Permisos grupo: leer, escribir, ejecutar. Permisos otros: escribir. Fecha y hora de la consulta)
+
+Procesos
+
+1. Se inicia el proceso sleep 300 & para iniciar el proceso de manera directa en background.
+
+2. Con el comando (ps aux | grep sleep) se obtiene el PID (identificador) y con grep se filtra por sleep, obteniendo el PID 27093.
+
+3. Con el comando Kill agregando el PID que en este caso es el 27093, se “mata” el proceso.
+
+4. Nuevamente se verifican los procesos que están corriendo y se filtran por “sleep”, con el comando (ps aux | grep sleep), en esta oportunidad no se ubica el proceso sleep corriendo.
+
+5. Con el comando (top), se listan todos los procesos que están corriendo en Kali y al verificar cual es el que mas CPU se encuentra consumiendo al momento de la consulta es el proceso root con PID 2124, consumiendo 8% de CPU. 
+
+Paquetes
+
+1. Incicialmente se ejecuta el comando (sudo apt update) para listar los paquetes que se encuentran disponibles.
+
+2. Con el comando (apt search cowsay) se busca si este paquete se encuentra disponible para instalarlo.
+
+3. Con el comando (sudo apt install cowsay) se instala el paquete cowsay.
+
+4. Para verificar que el paquete se encuentra correctamente instalado, se ejecuta el comando (dpkg -l | grep cowsay), se filtra con grep para encontrarlo y se obtiene la respuesta: 
+
+ii  cowsay                                     3.03+dfsg2-8                             all          configurable talking cow
+
+5. Se ejecuta el comando (cowsay “Hola desde Linux”) y se observa una vaca en ASCII diciendo el mensaje enviado.
+
+6. Se utiliza el comando (sudo apt purge cowsay) para eliminar el paquete y se confirma la petición. 
+
+7. Nuevamente se ejecuta el comando (dpkg -l | grep cowsay), confirmando que ya el paquete no se encuentra instalado.
