@@ -1,0 +1,17 @@
+Reporte de líneas por archivo en /var/log
+Generado el: 19/12/2026 11:36:27
+----------------------------------------
+alternatives.log: 516 líneas
+boot.log: ERROR al leer
+boot.log.1: ERROR al leer
+boot.log.2: ERROR al leer
+boot.log.3: ERROR al leer
+boot.log.4: ERROR al leer
+boot.log.5: ERROR al leer
+dpkg.log: 34966 líneas
+fontconfig.log: 150 líneas
+macchanger.log: 12 líneas
+macchanger.log.1.gz: 0 líneas
+macchanger.log.2.gz: 0 líneas
+Xorg.0.log: 527 líneas
+Xorg.0.log.old: 561 líneas

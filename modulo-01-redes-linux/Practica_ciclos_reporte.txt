@@ -1,0 +1,41 @@
+Práctica de ciclos (for, while) y condicionales (if)
+
+Escribir un script que recorra /var/log, cuente líneas por archivo y genere un reporte .txt.
+
+Desarrollo
+
+Se crea el script mediante dentro del repositorio del módulo 1 mediante el comando (nano contar_lineas_log.sh). Allí se empieza a escribir el script de la siguiente manera:
+
+0. Inicialmente se le indica al sistema operativo que interprete debe utilizar para ejecutar el programa, esto se hace a través del comando: (#!/bin/bash).
+
+Posterior a esto se realizan los comentarios que permiten identificar el script y su objetivo.
+
+1. Se declara la variable REPORTE, a la cual se le asigna el valor “reporte_lineas_logs.txt”, esto permitirá configurar el archivo del reporte.
+
+2. Se realiza la creación del archivo donde se almacenará el reporte, en este caso especifico se crea, ya que no existe, si ya existiera el archivo, entonces se limpia para ingresar información, esto se hace a través de un condicional if y se hace uso del operador de redirección de salida “ > ”, este operador redirecciona la salida estándar el archivo determinado, en caso de que no exista, lo crea.
+
+3. Se escribe el encabezado que llevará el reporte, para esto se hace uso del comando (echo) y se utiliza el operador de redirección “ >> ”, que en este caso no reescribe la salida en el archivo, sino que cada una de las salidas de echo, las agrega al final de la última linea escrita.
+
+4. Se recorren los archivos del directorio /var/log/*. Para esto se utiliza el ciclo for el cual va recorriendo el directorio y almacenando cada iteración en la variable “archivo”.
+
+5. Posterior a recorrerlo, se hace necesario comprobar si lo que contiene “archivo” es un archivo regular o no lo es, para esto mediante el uso de un condicional if anidado y con el comando (-f) se verifica que la información almacenada en “archivo” en cada interacción es un archivo. 
+
+6. A través del comando (nombre="${archivo##*/}") se obtiene únicamente el nombre el nombre del archivo (se elimina la ruta) y se almacena en la variable “nombre”, esto se hace para el momento en que se realice el manejo de errores poder tener la información más limpia para el reporte.
+
+7. Una vez verificado esto, mediante otro condicional if anidado, se cuentan las lineas, se verifica el resultado y se determina si se puede acceder al archivo para el conteo de las lineas.
+
+8. Si el resultado es correcto, se registra en el reporte.
+
+9. Si el resultado no es correcto, de igual forma se registra el resultado en el reporte.
+
+10. Una vez se realiza el conteo de las lineas y se hace el manejo de los errores, se procede a mostrar el resultado del reporte, iniciando por el encabezado en la terminal.
+
+11. Con el uso del ciclo while se lee y se muestra el reporte en la terminal. 
+
+12. Por último se muestra un mensaje final indicando el nombre del archivo donde se generó el reporte.
+
+13. Una vez terminado el script se guarda y se cierra el archivo, y se realiza la verificación para comprobar la sintaxis, mediante el comando (bash -n contar_lineas_log.sh), si la sintaxis esta bien no debe aparecer ningún mensaje.
+
+14. Se asignan los permisos de ejecución al archivo a través del comando (chmod +x contar_lineas_log.sh).
+
+15. Se ejecuta el script a través del comando (./contar_lineas_log.sh).
