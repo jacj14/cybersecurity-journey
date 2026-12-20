@@ -1,0 +1,23 @@
+Python Escaner de puertos básico
+
+Para el desarrollo de esta actividad se realizaron las siguientes actividades:
+
+1. Instalar VSCcode en Kali Linux.
+
+2. Crear y abrir en VSCode un archivo llamado “escaner_puertos.py”
+
+3. Se importan las librerías Socket(crear conexiones de red), sys(acceder a utilidades del interprete Python) y ipaddress(permite trabajar con direcciones IP).
+
+4. Se crea la función escanear_puerto(), esta se encarga de crear el Socket, establecer el tiempo de máximo de espera, intentar establecer conexión (IP, puerto), devolver si la conexión fue o no exitosa.
+
+5. Se crea la función principal main(), esta comprueba si se proporcionaron los argumentos necesarios para correr la función escaner_puertos(), en caso de que no se hayan proporcionado los pide al usuario (IP, Puerto inicial, Puerto final), después de tener los argumentos, los verifica; verifica si la IP es IPv4, si el puerto inicial es mayor que 1 y menor que el puerto final, y si el puerto final es menor a 65535. 
+
+Una vez verificados los argumentos se crea una lista vacía llamada puertos_abiertos[] y a través de un ciclo for se recorren todos los puertos del rango dado (puerto_inicio, pueto_fin), se llama la función escanear_puertos() pasándole como argumento IP y puerto, se muestra en la terminal cual puerto esta abierto en cada una de las iteraciones y se almacena en la lista puertos_abietos[]. 
+
+Se muestra la cantidad de puertos abiertos que fueron almacenados en la lista puertos_abiertos[].
+
+6. Para la prueba del script, estando dentro de la carpeta del modulo01, se ejecuta el programa utilizando el comando (python3 escaner_puertos.py), en este caso no se proporcionan los argumentos, por lo que el programa los pide la usuario, se le dan IP: 127.0.0.1, Puerto_inicio: 1 y Puerto_fin: 100, se ejecuta el programa y se realiza el escaneo mostrando que no existen puertos abiertos dentro del rango dado.
+
+Se ejecuta nuevamente el script, en esta oportunidad se pasan los argumentos por terminal, utilizando el siguiente comando: (python3 escaner_puertos.py 127.0.0.1 1 100), se ejecuta el programa y este realiza el escaneo e indica que no existe ningún puerto abierto
+
+Para probar que el programa escanea y detecta puertos abiertos, en una nueva terminal se inicia un servidor HTTP local en el puerto 8080, luego se regresa a la primer terminal y se ejecuta nuevamente el programa, en esta oportunidad pasando los argumentos por terminal de la siguiente manera (python3 escaner_puertos.py 127.0.0.1 8000 8100), al ejecutar el programa se obtiene como resultado que el puerto 8080 está abierto. 
