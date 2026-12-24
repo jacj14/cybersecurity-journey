@@ -1,0 +1,40 @@
+Sesión 1
+
+La tríada CIA: son los tres pilares fundamentales de la información y sobre los cuales se basa siempre el accionar de la ciberseguridad. Todas las actividades realizadas buscan en todo momento proteger esta tríada.
+
+Tanto las acciones de los atacantes como las acciones de quienes ejercen la ciberseguridad se enfocan en estos tres principios, unos para atacarlos, otros para defenderlos.
+
+La tríada se compone de: Confidencialidad, Integridad y Disponibilidad.
+
+Confidencialidad: Busca garantizar que la información solamente pueda ser accesible a quien esté autorizado para esto; para lograrlo, se utiliza el control de acceso, el doble factor de autenticación, el cifrado.
+
+Integridad: Busca garantizar que la información que recibe el receptor sea exactamente la misma que envía el emisor, que solo quien tiene autorizado hacerlo pueda modificarla.
+
+Disponibilidad: Se encarga de que la información pueda ser accedida en cualquier momento y en cualquier lugar por quien esté autorizado para hacerlo.
+
+Vulnerabilidad: es una debilidad que existe en un sistema, bien sea en su hardware o en su software.
+
+Exploit: Es el código o la herramienta que se utiliza para aprovecharse (explotar) esa vulnerabilidad.
+
+Payload: Es la acción que se ejecuta cuando el exploit resulta exitoso.
+
+Riesgo: Es la combinación entre la probabilidad de que una vulnerabilidad sea explotada y el impacto que esto pueda tener.
+
+
+Un ejemplo hipotético de violación de confidencialidad: Un empleado de soporte técnico dejó sus credenciales de acceso en un documento sin cifrar, un atacante logró entrar al sistema haciendo uso de un correo de phishing dirigido a otro empleado, pudo encontrar ese documento sin cifrar con las credenciales y descargó una base de datos con nombres, direcciones y números de tarjeta de 5000 clientes. En esta caso hipotético los datos no fueron modificados ni borrados, pero ya dejaron de ser secretos y de esta manera los clientes fierros expuestos a fraude y la empresa a sanciones legales y a afectación a su reputacion. 
+
+Un ejemplo hipotético de violación de integridad: Un atacante logra explotar una vulnerabilidad en el sistema administrativo de una tienda en linea y de manera silenciosa modifica los precios de los productos en la base de datos del inventario, para que los artículos que costaban $1200 aparezcan con un valor de $12, o logra alterar los registros contables de una transferencia, modificando los valores y también la cuenta de destino sin dejar ningún rastro evidente a la vista. En esta caso la información como tal existe y es accesible, pero ya no es fidedigna, ya no se puede confiar en la integridad de la información, esto provoca pérdidas financieras y que se puedan llegar a tomar decisiones basadas en datos erróneos.
+
+Un ejemplo hipotético de violación de disponibilidad: Durante la temporada en que la empresa tiene mayor cantidad de ventas en el año, sufre un ataque de denegación de servicios distribuida (DDoS) que satura el servidor web de la empresa, en este caso los datos son confiables, no fueron robados, ni accedidos sin autorización, pero ni los clientes ni el equipo interno tiene la oportunidad de operar el sistema mientras el servidor se encuentra saturado.
+
+La cadena completa vulnerabilidad → exploit → payload → riesgo, aplicada a un escenario inventado.
+
+En una compañía que fabrica medicamentos, no se ha realizado una segmentación entre la red operativa y la administrativa, la computadora de la empleada de recepción se encuentra conectada a una impresora utilizada por diferentes dependencias; mediante ingeniería social, un atacante logra evidenciar que personal externo (ajeno a la compañía), con frecuencia requieren a la empleada de recepción les imprima documentos que le comparte. El atacante almacena un malware en una memoria usb con el objeto de ganar acceso a la red de la compañía, buscando activar un ransomware. Entrega la memoria USB a la empleada de la recepción y después de actuar de manera cortes y amigable logra que ella la introduzca en su computador para realizar la impresión.
+
+Vulnerabilidad: No segmentación de la red operativa y administrativa - Puertos USB de computadoras abiertos a dispositivos de almacenamiento ajenos a la compañía - Falta de capacitación y entrenamiento a los empleados de la compañía que tienen acceso a la red.
+
+Exploit: Unidad de almacenamiento USB precargada con Malware.
+
+Payload: Obtener acceso a la red de la compañía.
+
+Riesgo: La probabilidad de que la vulnerabilidad sea explotada es demasiado alta, la falta de capacitación en materia de seguridad de la información de un empleado que esta de cara a personas ajenas a la compañía todos los días, puede ser considerada como na vulnerabilidad demasiado peligrosa. Por otro lado el impacto se esta vulnerabilidad llega a ser explotado podría llegar a ser catastrófico para la organización, posibilidad de ransomware, posibilidad de que los datos relacionados con formulas para la fabricación del producto sean adulteradas. Robo de propiedad intelectual. Producto terminado adulterado. Demandas legales, pérdida de repukacion.
